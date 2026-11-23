@@ -1,0 +1,139 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Heart Letter</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{background:linear-gradient(160deg,#ffe4ec,#ffd9c9);color:#4a1f33;font-family:var(--f,'Hind Siliguri'),sans-serif;min-height:100vh;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.w{max-width:460px;margin:0 auto;padding:20px 16px 40px}
+h1{font-family:'Great Vibes',cursive;font-weight:400;font-size:2.8rem;color:#c42a5d;text-align:center;margin:8px 0 2px}.sub{text-align:center;opacity:.7;margin-bottom:16px}
+.c{background:#fff;border-radius:20px;padding:16px;box-shadow:0 6px 24px #e0457b30;margin-bottom:14px}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input,textarea,select{width:100%;padding:12px;border-radius:12px;border:1.5px solid #e0457b66;background:#fff0f5;color:#4a1f33;font:inherit;font-size:1rem}
+textarea{min-height:110px}
+button{font:inherit;font-weight:600;border:0;border-radius:999px;padding:12px 18px;background:#e0457b;color:#fff;font-size:1rem;cursor:pointer}
+button.g{background:#fff0f5;color:#e0457b;border:1.5px solid #e0457b}
+.r{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.r>*{flex:1}
+.lk{font-size:.75rem;word-break:break-all;opacity:.75;margin:8px 0}
+.ft{text-align:center;font-size:.75rem;opacity:.45;margin-top:24px}
+.ot{position:fixed;top:calc(env(safe-area-inset-top,0px) + 8px);right:10px;font-size:.75rem;padding:6px 10px;z-index:5}
+table{width:100%;font-size:.85rem;border-collapse:collapse}td,th{padding:6px 4px;border-bottom:1px solid #e0457b30;text-align:left}
+#v{position:fixed;inset:0;overflow:auto;text-align:center;background:radial-gradient(circle at 50% 20%,#fff3ee,#ffd9e4 70%);padding:env(safe-area-inset-top,0) 16px env(safe-area-inset-bottom,0)}
+.s{min-height:100vh;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;animation:fi 1s}
+.s.on{display:flex}@keyframes fi{from{opacity:0;transform:translateY(14px)}}
+.t{font-size:1.5rem;color:#c42a5d}
+.env{width:230px;height:150px;background:#fff;border-radius:10px;position:relative;box-shadow:0 10px 30px #e0457b40;animation:pl 2.4s infinite}
+.env:before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom right,transparent 49%,#f6c6d4 50%) 0 0/50% 60% no-repeat,linear-gradient(to bottom left,transparent 49%,#f6c6d4 50%) 100% 0/50% 60% no-repeat}
+.env span{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font-size:2.4rem}
+@keyframes pl{50%{transform:translateY(-8px) rotate(-2deg)}}
+.dots{display:flex;gap:12px}.dots i{width:16px;height:16px;border-radius:50%;border:2px solid #d62855}.dots i.f{background:#d62855}
+.kp{display:grid;grid-template-columns:repeat(3,68px);gap:12px}
+.kp button{width:68px;height:68px;padding:0;font-size:1.4rem;background:#ffffffd0;color:#4a1f33;box-shadow:0 3px 12px #e0457b30}
+.sh{animation:sk .4s}@keyframes sk{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.lt{background:#ffffffe0;border-radius:20px;padding:22px;max-width:380px;line-height:1.9;font-size:1.15rem;min-height:150px;box-shadow:0 6px 24px #e0457b30}
+.rose,.hh{position:fixed;pointer-events:none;z-index:9}
+.rose{top:-80px;animation:fl linear forwards}.hh{bottom:-30px;animation:up 3s ease-in forwards}
+@keyframes fl{to{transform:translateY(125vh) rotate(40deg)}}@keyframes up{to{transform:translateY(-110vh) scale(1.4);opacity:0}}
+#dl{font-size:4rem;transition:transform .3s}#dl.tk{animation:tk .35s infinite}@keyframes tk{50%{transform:translateY(-8px) rotate(6deg)}}
+#bb{background:#fff;border-radius:16px;padding:10px 14px;max-width:300px;min-height:44px;box-shadow:0 4px 14px #e0457b30;visibility:hidden}
+.ans{display:flex;flex-direction:column;gap:10px;width:270px}
+</style></head><body>
+<script>
+const SB_URL='https://dwyvdjjdjdtpwgvqewau.supabase.co',SB_KEY='sb_publishable_52uwtUw5vdnfXo91mJby8Q_BhCaFbH9',AK='ik-7q4m2x';
+const sb=supabase.createClient(SB_URL,SB_KEY),$=i=>document.getElementById(i),Q=new URLSearchParams(location.search);
+let S={poems:[],font:'Hind Siliguri',fonts:['Hind Siliguri'],songs:[]},L='bn',T;
+const EN=["{n}, your smile is the best part of my day.","{n}, even sitting quietly with you is my favorite time.","The moon is lovely alone, but {n}, with you beside me I am the whole sky.","{n}, I want to hold your hand for the rest of my life, if you’ll let me.","Whenever I say your name, spring blooms in my chest, {n}.","{n}, I’m no poet, yet thinking of you turns everything into poetry.","However long the road, {n}, walking it with you feels like home.","{n}, here’s the simple truth: I love you. Will you be mine?"];
+const TT={bn:{sub:'প্রিয়জনের জন্য একটা হার্ট কিউআর প্রপোজাল',nm:'প্রিয়জনের নাম',ph:'যেমন: রিয়া',cd:'তার বলা ৪ সংখ্যার কোড',cph:'ইংরেজি সংখ্যায়, যেমন 1234',ms:'মনের কথা',nx:'🔄 পরের কবিতা',ft:'ফন্ট',sg:'গান',ns:'গান ছাড়া',up:'অথবা নিজের গান (৫ এমবি পর্যন্ত; নিজের বা অনুমতিপ্রাপ্ত গান দিন)',go:'❤ কিউআর বানান',qr:'আপনার হার্ট কিউআর',sv:'ছবিটি চেপে ধরে সেভ করুন, তারপর প্রিয়জনকে পাঠান।',cp:'🔗 লিংক কপি',mi:'🔎 উত্তর দেখার লিংক (শুধু আপনার জন্য)',al:'নাম, ৪ সংখ্যার কোড আর মনের কথা দিন',er:'সমস্যা হয়েছে, আবার চেষ্টা করুন',ot:'Other countries',fo:'শুধু তোমার জন্য',tp:'খুলতে ট্যাপ করো',lk:'🔒 সিক্রেট পাসকোডটা দাও',wr:'ভুল কোড, আবার চেষ্টা করো 💭',nt:'নেক্সট 💗',q:'তুমি কি আমার হবে? 💍',y:'হ্যাঁ, আমিও তোমাকে ভালোবাসি 💖',r:'আমি রেডি 💍',n:'না',run:['না','ধরো দেখি 😜','এই যে এখানে!','পারলে ধরো'],th:'ধন্যবাদ',t2:'এই মুহূর্তটা আমার সারাজীবনের সেরা স্মৃতি।',pl:['আরেকবার ভেবে দেখো না, প্লিজ! 🥺','প্লিজ প্লিজ, ওর জন্য আরেকটু ভাবো না! 🥹','একটাবার, শুধু একটাবার ভেবে দেখো, প্লিজ! 😭'],sd:'আমি এত দৌড়ালাম, তিন তিনবার হাতজোড় করে অনুরোধ করলাম, আর তুমি পাথরের মতো দাঁড়িয়ে রইলে! ঠিক আছে, যেমন তোমার ইচ্ছা, তোমার সাথে আর পারলাম না।',dn:'ঠিক আছে, তোমার উত্তরটা জানিয়ে দেওয়া হলো 🤍',nf:'এই পেজটি পাওয়া যায়নি 💔',ow:'আপনার প্রপোজালের খবর',oc:'আপনার ৪ সংখ্যার কোড',ok:'দেখুন',op:'বার খোলা হয়েছে',as:{yes:'হ্যাঁ বলেছে 💖',ready:'রেডি বলেছে 💍',no:'না বলেছে 💔',none:'এখনো উত্তর দেয়নি'},sp:'bn-BD'},
+en:{sub:'A heart-shaped QR proposal for someone you love',nm:'Their name',ph:'e.g. Riya',cd:'The 4-digit code they told you',cph:'e.g. 1234',ms:'Your message',nx:'🔄 Next poem',ft:'Font',sg:'Song',ns:'No song',up:'Or upload your own (up to 5 MB; use your own or licensed music)',go:'❤ Make my QR',qr:'Your heart QR',sv:'Press and hold the image to save it, then send it.',cp:'🔗 Copy link',mi:'🔎 Link to see their answer (private)',al:'Please enter a name, a 4-digit code and a message',er:'Something went wrong, try again',ot:'বাংলা',fo:'Just for you',tp:'Tap to open',lk:'🔒 Enter the secret passcode',wr:'Wrong code, try again 💭',nt:'Next 💗',q:'Will you be mine? 💍',y:'Yes, I love you too 💖',r:'I’m ready 💍',n:'No',run:['No','Catch me 😜','Over here!','Try me'],th:'Thank you',t2:'This moment will be my favorite memory forever.',pl:['Think again, please? 🥺','Pleeease, think about it once more for them! 🥹','Just once, one last time, please! 😭'],sd:'I ran, I begged three whole times, and you stood there like a rock! Fine, as you wish. I give up on you.',dn:'Okay, your answer has been delivered 🤍',nf:'This page was not found 💔',ow:'Your proposal status',oc:'Your 4-digit code',ok:'Check',op:'times opened',as:{yes:'Said yes 💖',ready:'Said they’re ready 💍',no:'Said no 💔',none:'No answer yet'},sp:'en-US'}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const app=h=>document.body.innerHTML=h;
+function fontLoad(n){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+n.replace(/ /g,'+')+'&display=swap';document.head.appendChild(l)}
+let AC;function beep(f,d=.12){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;o.type='sine';g.gain.value=.08;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function speak(t,onS,onE){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[^\p{L}\p{N}\s.,!?’'-]/gu,''));u.lang=T.sp;u.pitch=1.8;u.rate=1.05;u.onstart=onS;u.onend=onE;speechSynthesis.speak(u)}catch(e){}}
+async function init(){try{const{data}=await sb.from('settings').select('*');(data||[]).forEach(r=>S[r.k]=r.v)}catch(e){}
+S.fonts.forEach(fontLoad);Q.get('p')?viewer(Q.get('p')):Q.get('mine')?mine(Q.get('mine')):Q.has(AK)?admin():maker()}
+/* ---------- বানানোর পেজ ---------- */
+function maker(){T=TT[L];let pi=0,custom=false;const P=()=>L==='en'?EN:S.poems;
+app(`<button class="g ot" id="lg">${T.ot}</button><div class="w"><h1>💌 Heart Letter</h1><div class="sub">${T.sub}</div><div class="c">
+<label>${T.nm}</label><input id="nm" placeholder="${T.ph}">
+<label>${T.cd}</label><input id="cd" inputmode="numeric" maxlength="4" placeholder="${T.cph}">
+<label>${T.ms}</label><textarea id="ta" maxlength="300"></textarea>
+<div class="r"><button class="g" id="np">${T.nx}</button></div>
+<label>${T.ft}</label><select id="ft">${S.fonts.map(f=>`<option ${f===S.font?'selected':''}>${esc(f)}</option>`).join('')}</select>
+<label>${T.sg}</label><select id="sg"><option value="">${T.ns}</option>${(S.songs||[]).map(s=>`<option value="${esc(s.u)}">${esc(s.n)}</option>`).join('')}</select>
+<div style="font-size:.8rem;margin-top:6px">${T.up}</div><input id="sf" type="file" accept="audio/*">
+<div class="r"><button id="go">${T.go}</button></div></div>
+<div class="c" id="out" style="display:none;text-align:center"><b>${T.qr}</b><br><img id="qi" style="width:100%;max-width:320px"><div class="lk" id="lk"></div>
+<div class="r"><button class="g" id="cp">${T.cp}</button></div><p style="font-size:.85rem">${T.sv}</p><b style="font-size:.85rem">${T.mi}</b><div class="lk" id="ml"></div></div>
+<div class="ft">Developed by IK</div></div>`);
+$('lg').onclick=()=>{L=L==='bn'?'en':'bn';maker()};
+const nm=()=>$('nm').value.trim()||(L==='en'?'you':'তুমি'),fill=()=>{if(!custom&&P().length)$('ta').value=P()[pi%P().length].replace(/\{n\}/g,nm())};
+$('np').onclick=()=>{custom=false;pi++;fill()};$('ta').oninput=()=>custom=true;$('nm').oninput=fill;fill();
+$('go').onclick=async()=>{const c=$('cd').value.trim(),t=$('ta').value.trim();if(!/^\d{4}$/.test(c)||!t||!$('nm').value.trim()){alert(T.al);return}
+let mu=$('sg').value;const f=$('sf').files[0];
+if(f){if(f.size>5242880){alert('5 MB max');return}const pth=crypto.randomUUID()+'.'+(f.name.split('.').pop()||'mp3');const up=await sb.storage.from('music').upload(pth,f);if(up.error){alert(T.er);return}mu=sb.storage.from('music').getPublicUrl(pth).data.publicUrl}
+const{data,error}=await sb.rpc('create_proposal',{p_name:nm(),p_code:c,p_msg:t,p_font:$('ft').value,p_lang:L,p_music:mu});if(error){alert(T.er);return}
+const b=location.origin+location.pathname,url=b+'?p='+data;$('qi').src=heart(url);$('lk').textContent=url;$('ml').textContent=b+'?mine='+data;$('out').style.display='block';$('out').scrollIntoView({behavior:'smooth'})};
+$('cp').onclick=()=>{try{navigator.clipboard.writeText($('lk').textContent);$('cp').textContent='✔'}catch(e){}}}
+function heart(url){const q=qrcode(0,'H');q.addData(url);q.make();const n=q.getModuleCount(),W=640,m=2,cs=W/(n+2*m),cv=document.createElement('canvas');cv.width=cv.height=W;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,W);x.fillStyle='#d62855';
+for(let r=0;r<n;r++)for(let c=0;c<n;c++){if(!q.isDark(r,c))continue;const f=(r<8&&c<8)||(r<8&&c>=n-8)||(r>=n-8&&c<8),a=(c+.5)/n*3-1.5,b=1.3-(r+.5)/n*2.4;if(Math.pow(a*a+b*b-1,3)-a*a*b*b*b<=0||f)x.fillRect((c+m)*cs,(r+m)*cs,cs+.6,cs+.6)}return cv.toDataURL('image/png')}
+/* ---------- প্রিয়জনের পেজ ---------- */
+async function viewer(id){const{data:info}=await sb.rpc('proposal_info',{pid:id});L=info&&info.lang||'bn';T=TT[L];
+if(!info){app(`<div class="w"><h1>${TT.bn.nf}</h1></div>`);return}
+app(`<div id="v"><div class="s on" id="s0"><div class="env"><span>💗</span></div><div class="t">${esc(info.name)}, ${T.fo}</div><div>${T.tp}</div></div>
+<div class="s" id="s1"><div class="t">${T.lk}</div><div class="dots" id="dt"><i></i><i></i><i></i><i></i></div><div id="er" style="min-height:1.4em;font-size:.9rem"></div><div class="kp" id="kp"></div></div>
+<div class="s" id="s2"><div class="lt" id="lt"></div><button id="nx" style="display:none">${T.nt}</button></div>
+<div class="s" id="s3"><div class="t">${T.q}</div><div class="ans"><button id="yes">${T.y}</button><button id="rdy">${T.r}</button><button class="g" id="no">${T.n}</button></div><div id="dl"></div><div id="bb"></div></div>
+<div class="s" id="s4"><div style="font-size:5rem">💞</div><div class="t">${T.th}, ${esc(info.name)}!</div><div>${T.t2}</div></div>
+<div class="s" id="s5"><div style="font-size:4rem">😢</div><div class="t" style="font-size:1.1rem">${T.dn}</div></div></div>`);
+const go=i=>{document.querySelectorAll('.s').forEach(e=>e.classList.remove('on'));$('s'+i).classList.add('on')};let ent='',busy=false,code='',mus=null;
+setInterval(()=>fx('hh','💗🤍'),1600);$('s0').onclick=()=>{beep(660);go(1)};
+const dots=()=>[...$('dt').children].forEach((e,i)=>e.className=i<ent.length?'f':'');
+'123456789'.split('').concat(['⌫','0','']).forEach(k=>{const b=document.createElement('button');b.textContent=k;if(!k)b.style.visibility='hidden';
+b.onclick=async()=>{if(busy)return;if(k==='⌫')ent=ent.slice(0,-1);else if(ent.length<4)ent+=k;dots();if(ent.length<4)return;busy=true;
+const{data}=await sb.rpc('open_proposal',{pid:id,p_code:ent});
+if(data&&data.ok){code=ent;if(data.font){fontLoad(data.font);document.body.style.setProperty('--f',"'"+data.font+"'")}
+if(data.music){try{mus=new Audio(data.music);mus.loop=true;mus.volume=.5;mus.play()}catch(e){}}
+roses();setTimeout(()=>{go(2);typeText(data.message)},1800)}
+else{$('er').textContent=T.wr;$('s1').classList.add('sh');setTimeout(()=>{$('s1').classList.remove('sh');ent='';dots();busy=false},450)}};$('kp').appendChild(b)});
+function typeText(t){let i=0;const iv=setInterval(()=>{$('lt').textContent=t.slice(0,++i);if(i>=t.length){clearInterval(iv);$('nx').style.display='inline-block'}},55)}
+$('nx').onclick=()=>go(3);
+const ans=a=>sb.rpc('answer_proposal',{pid:id,p_code:code,p_ans:a});
+const win=a=>{ans(a);go(4);beep(880,.2);setTimeout(()=>beep(1175,.3),200);for(let i=0;i<40;i++)setTimeout(()=>fx('hh','💖💗💕🌹'),i*90)};
+$('yes').onclick=()=>win('yes');$('rdy').onclick=()=>win('ready');
+const no=$('no'),dl=$('dl'),bb=$('bb');let fl=0,need=4,tries=0,ri=0;
+const say=(t,e)=>{dl.textContent=e;bb.style.visibility='visible';bb.textContent=t;speak(t,()=>dl.classList.add('tk'),()=>dl.classList.remove('tk'))};
+const dodge=e=>{if(fl>=need)return;e.preventDefault();fl++;beep(900+Math.random()*400,.08);no.textContent=T.run[++ri%T.run.length];no.style.position='fixed';no.style.left=Math.random()*(innerWidth-120)+'px';no.style.top=Math.random()*(innerHeight-60)+'px'};
+no.onpointerenter=dodge;no.ontouchstart=dodge;
+no.onclick=()=>{if(fl<need)return;tries++;fl=0;need=3+Math.floor(Math.random()*3);
+if(tries<=3)say(T.pl[tries-1],'🥺');else{say(T.sd,'😤');beep(220,.4);ans('no');setTimeout(()=>{if(mus)mus.pause();go(5)},9000)}}}
+function fx(cl,set){const e=document.createElement('div'),a=[...set];e.className=cl==='hh'?'hh':'rose';e.textContent=a[Math.floor(Math.random()*a.length)];e.style.left=Math.random()*95+'%';e.style.fontSize=(28+Math.random()*40)+'px';e.style.animationDuration=(1.6+Math.random()*1.6)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),3500)}
+function roses(){for(let i=0;i<80;i++)setTimeout(()=>fx('rose','🌹🌸🌷🤍'),i*22)}
+/* ---------- আমার প্রপোজাল ---------- */
+function mine(id){T=TT.bn;app(`<div class="w"><h1>${T.ow}</h1><div class="c"><label>${T.oc}</label><input id="mc" inputmode="numeric" maxlength="4"><div class="r"><button id="mk">${T.ok}</button></div><div id="mr" style="margin-top:12px;font-size:1.1rem"></div></div></div>`);
+$('mk').onclick=async()=>{const{data}=await sb.rpc('owner_status',{pid:id,p_code:$('mc').value.trim()});$('mr').innerHTML=!data||!data.ok?'❌':`👀 ${data.opens} ${T.op}<br>${T.as[data.answer||'none']}`}}
+/* ---------- অ্যাডমিন ---------- */
+async function admin(){const{data:{session}}=await sb.auth.getSession();if(!session){
+app(`<div class="w"><h1>🔐 Admin</h1><div class="c"><label>Email</label><input id="em"><label>Password</label><input id="pw" type="password"><div class="r"><button id="li">Login</button></div></div></div>`);
+$('li').onclick=async()=>{const{error}=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});error?alert('✖'):admin()};return}
+const{data:rows}=await sb.from('proposals').select('*').order('created_at',{ascending:false});const R=rows||[];const ad={yes:'💖',ready:'💍',no:'💔'};
+app(`<div class="w"><h1>⚙️ Admin</h1>
+<div class="c"><b>Total: ${R.length} | Opens: ${R.reduce((a,r)=>a+r.opens,0)}</b><input id="sq" placeholder="Search" style="margin-top:8px"><div style="overflow-x:auto;margin-top:8px"><table id="tb"></table></div></div>
+<div class="c"><b>কবিতা (প্রতি লাইনে একটা, নামের জায়গায় {n}; প্রথমটাই ডিফল্ট)</b><textarea id="po" style="min-height:220px">${esc(S.poems.join('\n'))}</textarea><div class="r"><button id="sp">Save</button></div></div>
+<div class="c"><b>ফন্ট (Google Fonts-এর নাম, প্রতি লাইনে একটা; প্রথমটাই ডিফল্ট)</b><textarea id="fo">${esc(S.fonts.join('\n'))}</textarea><div class="r"><button id="sf">Save</button></div></div>
+<div class="c"><b>গানের তালিকা</b><div id="sl"></div><input id="sn" placeholder="গানের নাম" style="margin-top:8px"><input id="su" type="file" accept="audio/*" style="margin-top:8px"><div class="r"><button id="sa">Upload</button></div></div>
+<div class="r"><button class="g" id="lo">Logout</button></div></div>`);
+const draw=()=>{const s=$('sq').value.trim().toLowerCase();$('tb').innerHTML='<tr><th>Name</th><th>Opens</th><th>Ans</th><th></th></tr>'+R.filter(r=>!s||(r.name+r.message).toLowerCase().includes(s)).map(r=>`<tr><td>${esc(r.name)}<br><small>${esc(r.message.slice(0,40))}</small></td><td>${r.opens}</td><td>${ad[r.answer]||'-'}</td><td><button class="g" data-h="${r.id}">${r.hidden?'On':'Off'}</button> <button class="g" data-d="${r.id}">Del</button></td></tr>`).join('')};draw();$('sq').oninput=draw;
+$('tb').onclick=async e=>{const h=e.target.dataset.h,d=e.target.dataset.d;if(h){const r=R.find(x=>x.id===h);await sb.from('proposals').update({hidden:!r.hidden}).eq('id',h);admin()}if(d&&confirm('Delete?')){await sb.from('proposals').delete().eq('id',d);admin()}};
+const lines=id=>$(id).value.split('\n').map(x=>x.trim()).filter(Boolean),sv=async(k,v)=>(await sb.from('settings').upsert({k,v})).error;
+$('sp').onclick=async()=>alert(await sv('poems',lines('po'))?'✖':'✔');
+$('sf').onclick=async()=>{const f=lines('fo');alert((await sv('fonts',f))||(await sv('font',f[0]))?'✖':'✔')};
+const sl=()=>{$('sl').innerHTML=(S.songs||[]).map((s,i)=>`<div style="margin:4px 0">🎵 ${esc(s.n)} <button class="g" data-x="${i}" style="padding:4px 10px">✖</button></div>`).join('')};sl();
+$('sl').onclick=async e=>{const i=e.target.dataset.x;if(i===undefined)return;S.songs.splice(+i,1);await sv('songs',S.songs);sl()};
+$('sa').onclick=async()=>{const f=$('su').files[0],n=$('sn').value.trim();if(!f||!n||f.size>5242880){alert('name + file ≤ 5MB');return}const p=crypto.randomUUID()+'.'+(f.name.split('.').pop()||'mp3');const up=await sb.storage.from('music').upload(p,f);if(up.error){alert('✖');return}
+S.songs=[...(S.songs||[]),{n,u:sb.storage.from('music').getPublicUrl(p).data.publicUrl}];await sv('songs',S.songs);sl();$('sn').value='';$('su').value=''};
+$('lo').onclick=async()=>{await sb.auth.signOut();admin()}}
+init();
+</script></body></html>
