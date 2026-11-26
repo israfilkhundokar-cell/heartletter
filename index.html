@@ -4,6 +4,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}
 body{background:linear-gradient(160deg,#ffe4ec,#ffd9c9);color:#4a1f33;font-family:var(--f,'Hind Siliguri'),sans-serif;min-height:100vh;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
@@ -39,14 +40,22 @@ table{width:100%;font-size:.85rem;border-collapse:collapse}td,th{padding:6px 4px
 #dl{font-size:4rem;transition:transform .3s}#dl.tk{animation:tk .35s infinite}@keyframes tk{50%{transform:translateY(-8px) rotate(6deg)}}
 #bb{background:#fff;border-radius:16px;padding:10px 14px;max-width:300px;min-height:44px;box-shadow:0 4px 14px #e0457b30;visibility:hidden}
 .ans{display:flex;flex-direction:column;gap:10px;width:270px}
+#dl svg{width:170px;height:auto;display:block;margin:0 auto}#dl .mo{transform-box:fill-box;transform-origin:center}#dl.tk .mo{animation:mo .22s infinite}@keyframes mo{50%{transform:scaleY(.3)}}
+#dl.in{animation:run .9s}@keyframes run{from{transform:translateX(-120vw) rotate(-8deg)}60%{transform:translateX(12px)}}
+#dl.corner{transform:translate(-24vw,16vh) scale(.62);transition:transform 2.2s}.cl{width:150px;display:block;margin:0 auto -14px}.dr{animation:dr 1s infinite}@keyframes dr{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(26px)}}
+#dl{font-size:0}#v{transition:background 2s}
 </style></head><body>
 <script>
 const SB_URL='https://dwyvdjjdjdtpwgvqewau.supabase.co',SB_KEY='sb_publishable_52uwtUw5vdnfXo91mJby8Q_BhCaFbH9',AK='ik-7q4m2x';
 const sb=supabase.createClient(SB_URL,SB_KEY),$=i=>document.getElementById(i),Q=new URLSearchParams(location.search);
-let S={poems:[],font:'Hind Siliguri',fonts:['Hind Siliguri'],songs:[]},L='bn',T;
+const BN=["{n}, তোমার হাসিটা আমার দিনের সেরা অংশ।","{n}, তোমার সাথে চুপ করে বসে থাকাটাও আমার প্রিয় সময়।","চাঁদ আকাশে একা থাকলেও সুন্দর; কিন্তু {n}, তুমি পাশে থাকলে আমি পুরো আকাশ।","{n}, সারা জীবন তোমার হাতটা ধরে হাঁটতে চাই, যদি তুমি রাজি থাকো।","তোমার নামটা উচ্চারণ করলেই বুকের ভেতর বসন্ত আসে, {n}।","{n}, আমি কবি নই, তবু তোমাকে ভাবলেই কবিতা এসে যায়।","পথ যত দীর্ঘই হোক, {n}, তোমার সাথে হাঁটলে প্রতিটা বাঁক ঘরের মতো লাগে।","{n}, আমার মনের কথাটা সোজা: আমি তোমাকে ভালোবাসি। তুমি কি আমার হবে?"];
+const DZ={bn:{lt:'আপনার প্রপোজালের লিংক',ds:'🎨 হার্ট বা তারা আকৃতির কিউআর বানান',hint:'যেকোনো লিংক পেস্ট করেও কিউআর বানাতে পারবেন।',sh:'আকৃতি',shs:['হার্ট','তারা','গোল','চৌকো'],c1:'রঙ ১',c2:'রঙ ২',mk:'কিউআর বানান',ok:'✔ স্ক্যান পরীক্ষায় পাশ',bad:'⚠ স্ক্যান নিশ্চিত হয়নি',fb:'⚠ এই আকৃতি স্ক্যান হয়নি, তাই নিরাপদ চৌকো কিউআর দেওয়া হলো'},en:{lt:'Your proposal link',ds:'🎨 Make a heart or star shaped QR',hint:'You can paste any link here too.',sh:'Shape',shs:['Heart','Star','Circle','Square'],c1:'Color 1',c2:'Color 2',mk:'Make QR',ok:'✔ Scan check passed',bad:'⚠ Scan not confirmed',fb:'⚠ This shape did not scan, so a safe square QR was made'}};
+Object.assign(DZ.bn,{ac:'আমার অ্যাকাউন্ট',pw:'পাসওয়ার্ড',li:'লগইন',su:'সাইন আপ',okS:'অ্যাকাউন্ট তৈরি হয়েছে ✔',cf:'ইমেইলে একটা নিশ্চিতকরণ লিংক গেছে, ওটা চাপুন, তারপর লগইন করুন',lst:'আপনার পাঠানো প্রপোজাল',cl:'লিংক কপি',lo:'লগআউট'});
+Object.assign(DZ.en,{ac:'My account',pw:'Password',li:'Log in',su:'Sign up',okS:'Account created ✔',cf:'A confirmation link was emailed, tap it and then log in',lst:'Proposals you sent',cl:'Copy link',lo:'Log out'});
+let S={poems:BN.slice(),font:'Hind Siliguri',fonts:['Hind Siliguri'],songs:[]},L='bn',T;
 const EN=["{n}, your smile is the best part of my day.","{n}, even sitting quietly with you is my favorite time.","The moon is lovely alone, but {n}, with you beside me I am the whole sky.","{n}, I want to hold your hand for the rest of my life, if you’ll let me.","Whenever I say your name, spring blooms in my chest, {n}.","{n}, I’m no poet, yet thinking of you turns everything into poetry.","However long the road, {n}, walking it with you feels like home.","{n}, here’s the simple truth: I love you. Will you be mine?"];
-const TT={bn:{sub:'প্রিয়জনের জন্য একটা হার্ট কিউআর প্রপোজাল',nm:'প্রিয়জনের নাম',ph:'যেমন: রিয়া',cd:'তার বলা ৪ সংখ্যার কোড',cph:'ইংরেজি সংখ্যায়, যেমন 1234',ms:'মনের কথা',nx:'🔄 পরের কবিতা',ft:'ফন্ট',sg:'গান',ns:'গান ছাড়া',up:'অথবা নিজের গান (৫ এমবি পর্যন্ত; নিজের বা অনুমতিপ্রাপ্ত গান দিন)',go:'❤ কিউআর বানান',qr:'আপনার হার্ট কিউআর',sv:'ছবিটি চেপে ধরে সেভ করুন, তারপর প্রিয়জনকে পাঠান।',cp:'🔗 লিংক কপি',mi:'🔎 উত্তর দেখার লিংক (শুধু আপনার জন্য)',al:'নাম, ৪ সংখ্যার কোড আর মনের কথা দিন',er:'সমস্যা হয়েছে, আবার চেষ্টা করুন',ot:'Other countries',fo:'শুধু তোমার জন্য',tp:'খুলতে ট্যাপ করো',lk:'🔒 সিক্রেট পাসকোডটা দাও',wr:'ভুল কোড, আবার চেষ্টা করো 💭',nt:'নেক্সট 💗',q:'তুমি কি আমার হবে? 💍',y:'হ্যাঁ, আমিও তোমাকে ভালোবাসি 💖',r:'আমি রেডি 💍',n:'না',run:['না','ধরো দেখি 😜','এই যে এখানে!','পারলে ধরো'],th:'ধন্যবাদ',t2:'এই মুহূর্তটা আমার সারাজীবনের সেরা স্মৃতি।',pl:['আরেকবার ভেবে দেখো না, প্লিজ! 🥺','প্লিজ প্লিজ, ওর জন্য আরেকটু ভাবো না! 🥹','একটাবার, শুধু একটাবার ভেবে দেখো, প্লিজ! 😭'],sd:'আমি এত দৌড়ালাম, তিন তিনবার হাতজোড় করে অনুরোধ করলাম, আর তুমি পাথরের মতো দাঁড়িয়ে রইলে! ঠিক আছে, যেমন তোমার ইচ্ছা, তোমার সাথে আর পারলাম না।',dn:'ঠিক আছে, তোমার উত্তরটা জানিয়ে দেওয়া হলো 🤍',nf:'এই পেজটি পাওয়া যায়নি 💔',ow:'আপনার প্রপোজালের খবর',oc:'আপনার ৪ সংখ্যার কোড',ok:'দেখুন',op:'বার খোলা হয়েছে',as:{yes:'হ্যাঁ বলেছে 💖',ready:'রেডি বলেছে 💍',no:'না বলেছে 💔',none:'এখনো উত্তর দেয়নি'},sp:'bn-BD'},
-en:{sub:'A heart-shaped QR proposal for someone you love',nm:'Their name',ph:'e.g. Riya',cd:'The 4-digit code they told you',cph:'e.g. 1234',ms:'Your message',nx:'🔄 Next poem',ft:'Font',sg:'Song',ns:'No song',up:'Or upload your own (up to 5 MB; use your own or licensed music)',go:'❤ Make my QR',qr:'Your heart QR',sv:'Press and hold the image to save it, then send it.',cp:'🔗 Copy link',mi:'🔎 Link to see their answer (private)',al:'Please enter a name, a 4-digit code and a message',er:'Something went wrong, try again',ot:'বাংলা',fo:'Just for you',tp:'Tap to open',lk:'🔒 Enter the secret passcode',wr:'Wrong code, try again 💭',nt:'Next 💗',q:'Will you be mine? 💍',y:'Yes, I love you too 💖',r:'I’m ready 💍',n:'No',run:['No','Catch me 😜','Over here!','Try me'],th:'Thank you',t2:'This moment will be my favorite memory forever.',pl:['Think again, please? 🥺','Pleeease, think about it once more for them! 🥹','Just once, one last time, please! 😭'],sd:'I ran, I begged three whole times, and you stood there like a rock! Fine, as you wish. I give up on you.',dn:'Okay, your answer has been delivered 🤍',nf:'This page was not found 💔',ow:'Your proposal status',oc:'Your 4-digit code',ok:'Check',op:'times opened',as:{yes:'Said yes 💖',ready:'Said they’re ready 💍',no:'Said no 💔',none:'No answer yet'},sp:'en-US'}};
+const TT={bn:{sub:'প্রিয়জনের জন্য একটা হার্ট কিউআর প্রপোজাল',nm:'প্রিয়জনের নাম',ph:'যেমন: রিয়া',cd:'তার বলা ৪ সংখ্যার কোড',cph:'ইংরেজি সংখ্যায়, যেমন 1234',ms:'মনের কথা',nx:'🔄 পরের কবিতা',ft:'ফন্ট',sg:'গান',ns:'গান ছাড়া',up:'অথবা নিজের গান (৫ এমবি পর্যন্ত; নিজের বা অনুমতিপ্রাপ্ত গান দিন)',go:'❤ কিউআর বানান',qr:'আপনার হার্ট কিউআর',sv:'ছবিটি চেপে ধরে সেভ করুন, তারপর প্রিয়জনকে পাঠান।',cp:'🔗 লিংক কপি',mi:'🔎 উত্তর দেখার লিংক (শুধু আপনার জন্য)',al:'নাম, ৪ সংখ্যার কোড আর মনের কথা দিন',er:'সমস্যা হয়েছে, আবার চেষ্টা করুন',ot:'Other countries',fo:'শুধু তোমার জন্য',tp:'খুলতে ট্যাপ করো',lk:'🔒 সিক্রেট পাসকোডটা দাও',wr:'ভুল কোড, আবার চেষ্টা করো 💭',nt:'নেক্সট 💗',q:'তুমি কি আমার হবে? 💍',y:'হ্যাঁ, আমিও তোমাকে ভালোবাসি 💖',r:'আমি রেডি 💍',n:'না',run:['না','ধরো দেখি 😜','এই যে এখানে!','পারলে ধরো'],th:'ধন্যবাদ',t2:'এই মুহূর্তটা আমার সারাজীবনের সেরা স্মৃতি।',pl:['আরেকবার ভেবে দেখো না, প্লিজ! 🥺','প্লিজ প্লিজ, ওর জন্য আরেকটু ভাবো না! 🥹','একটাবার, শুধু একটাবার ভেবে দেখো, প্লিজ! 😭'],sd:'আমি এত দৌড়ালাম, তিন তিনবার হাতজোড় করে অনুরোধ করলাম, আর তুমি পাথরের মতো দাঁড়িয়ে রইলে! ঠিক আছে, যেমন তোমার ইচ্ছা, তোমার সাথে আর পারলাম না।',dn:'ঠিক আছে, তোমার উত্তরটা জানিয়ে দেওয়া হলো 🤍',nf:'এই পেজটি পাওয়া যায়নি 💔',ow:'আপনার প্রপোজালের খবর',oc:'আপনার ৪ সংখ্যার কোড',ok:'দেখুন',op:'বার খোলা হয়েছে',as:{yes:'হ্যাঁ বলেছে 💖',ready:'রেডি বলেছে 💍',no:'না বলেছে 💔',none:'এখনো উত্তর দেয়নি'},sp:'bn-BD',rp:'ওকে কিছু বলতে চাও? (ইচ্ছে হলে লেখো)',sd2:'পাঠাও 💌',sent:'পাঠানো হয়েছে 🤍'},
+en:{sub:'A heart-shaped QR proposal for someone you love',nm:'Their name',ph:'e.g. Riya',cd:'The 4-digit code they told you',cph:'e.g. 1234',ms:'Your message',nx:'🔄 Next poem',ft:'Font',sg:'Song',ns:'No song',up:'Or upload your own (up to 5 MB; use your own or licensed music)',go:'❤ Make my QR',qr:'Your heart QR',sv:'Press and hold the image to save it, then send it.',cp:'🔗 Copy link',mi:'🔎 Link to see their answer (private)',al:'Please enter a name, a 4-digit code and a message',er:'Something went wrong, try again',ot:'বাংলা',fo:'Just for you',tp:'Tap to open',lk:'🔒 Enter the secret passcode',wr:'Wrong code, try again 💭',nt:'Next 💗',q:'Will you be mine? 💍',y:'Yes, I love you too 💖',r:'I’m ready 💍',n:'No',run:['No','Catch me 😜','Over here!','Try me'],th:'Thank you',t2:'This moment will be my favorite memory forever.',pl:['Think again, please? 🥺','Pleeease, think about it once more for them! 🥹','Just once, one last time, please! 😭'],sd:'I ran, I begged three whole times, and you stood there like a rock! Fine, as you wish. I give up on you.',dn:'Okay, your answer has been delivered 🤍',nf:'This page was not found 💔',ow:'Your proposal status',oc:'Your 4-digit code',ok:'Check',op:'times opened',as:{yes:'Said yes 💖',ready:'Said they’re ready 💍',no:'Said no 💔',none:'No answer yet'},sp:'en-US',rp:'Want to tell them something? (optional)',sd2:'Send 💌',sent:'Sent 🤍'}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const app=h=>document.body.innerHTML=h;
 function fontLoad(n){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+n.replace(/ /g,'+')+'&display=swap';document.head.appendChild(l)}
@@ -55,8 +64,8 @@ function speak(t,onS,onE){try{speechSynthesis.cancel();const u=new SpeechSynthes
 async function init(){try{const{data}=await sb.from('settings').select('*');(data||[]).forEach(r=>S[r.k]=r.v)}catch(e){}
 S.fonts.forEach(fontLoad);Q.get('p')?viewer(Q.get('p')):Q.get('mine')?mine(Q.get('mine')):Q.has(AK)?admin():maker()}
 /* ---------- বানানোর পেজ ---------- */
-function maker(){T=TT[L];let pi=0,custom=false;const P=()=>L==='en'?EN:S.poems;
-app(`<button class="g ot" id="lg">${T.ot}</button><div class="w"><h1>💌 Heart Letter</h1><div class="sub">${T.sub}</div><div class="c">
+function maker(){T=TT[L];const D=DZ[L];let pi=0,custom=false;const P=()=>L==='en'?EN:S.poems;
+app(`<button class="g ot" id="lg">${T.ot}</button><button class="g ot" id="ac" style="right:auto;left:10px">👤 ${D.ac}</button><div class="w"><h1>💌 Heart Letter</h1><div class="sub">${T.sub}</div><div class="c">
 <label>${T.nm}</label><input id="nm" placeholder="${T.ph}">
 <label>${T.cd}</label><input id="cd" inputmode="numeric" maxlength="4" placeholder="${T.cph}">
 <label>${T.ms}</label><textarea id="ta" maxlength="300"></textarea>
@@ -65,18 +74,39 @@ app(`<button class="g ot" id="lg">${T.ot}</button><div class="w"><h1>💌 Heart 
 <label>${T.sg}</label><select id="sg"><option value="">${T.ns}</option>${(S.songs||[]).map(s=>`<option value="${esc(s.u)}">${esc(s.n)}</option>`).join('')}</select>
 <div style="font-size:.8rem;margin-top:6px">${T.up}</div><input id="sf" type="file" accept="audio/*">
 <div class="r"><button id="go">${T.go}</button></div></div>
-<div class="c" id="out" style="display:none;text-align:center"><b>${T.qr}</b><br><img id="qi" style="width:100%;max-width:320px"><div class="lk" id="lk"></div>
-<div class="r"><button class="g" id="cp">${T.cp}</button></div><p style="font-size:.85rem">${T.sv}</p><b style="font-size:.85rem">${T.mi}</b><div class="lk" id="ml"></div></div>
+<div class="c" id="out" style="display:none"><b>${D.lt}</b><div class="lk" id="lk"></div><div class="r"><button class="g" id="cp">${T.cp}</button></div>
+<hr style="border:0;border-top:1px solid #e0457b30;margin:14px 0"><b>${D.ds}</b><textarea id="dz" style="min-height:60px;margin-top:8px"></textarea><div style="font-size:.8rem">${D.hint}</div>
+<label>${D.sh}</label><select id="sh">${['heart','star','circle','square'].map((v,i)=>`<option value="${v}">${D.shs[i]}</option>`).join('')}</select>
+<div class="r"><div><label>${D.c1}</label><input id="c1" type="color" value="#d62855"></div><div><label>${D.c2}</label><input id="c2" type="color" value="#7a1b6b"></div></div>
+<div class="r"><button id="mk">${D.mk}</button></div><div id="st" style="font-size:.85rem;margin:8px 0"></div><div style="text-align:center"><img id="qi" style="width:100%;max-width:320px"></div><p style="font-size:.85rem">${T.sv}</p>
+<b style="font-size:.85rem">${T.mi}</b><div class="lk" id="ml"></div></div>
 <div class="ft">Developed by IK</div></div>`);
-$('lg').onclick=()=>{L=L==='bn'?'en':'bn';maker()};
+$('lg').onclick=()=>{L=L==='bn'?'en':'bn';maker()};$('ac').onclick=account;
 const nm=()=>$('nm').value.trim()||(L==='en'?'you':'তুমি'),fill=()=>{if(!custom&&P().length)$('ta').value=P()[pi%P().length].replace(/\{n\}/g,nm())};
 $('np').onclick=()=>{custom=false;pi++;fill()};$('ta').oninput=()=>custom=true;$('nm').oninput=fill;fill();
 $('go').onclick=async()=>{const c=$('cd').value.trim(),t=$('ta').value.trim();if(!/^\d{4}$/.test(c)||!t||!$('nm').value.trim()){alert(T.al);return}
 let mu=$('sg').value;const f=$('sf').files[0];
 if(f){if(f.size>5242880){alert('5 MB max');return}const pth=crypto.randomUUID()+'.'+(f.name.split('.').pop()||'mp3');const up=await sb.storage.from('music').upload(pth,f);if(up.error){alert(T.er);return}mu=sb.storage.from('music').getPublicUrl(pth).data.publicUrl}
 const{data,error}=await sb.rpc('create_proposal',{p_name:nm(),p_code:c,p_msg:t,p_font:$('ft').value,p_lang:L,p_music:mu});if(error){alert(T.er);return}
-const b=location.origin+location.pathname,url=b+'?p='+data;$('qi').src=heart(url);$('lk').textContent=url;$('ml').textContent=b+'?mine='+data;$('out').style.display='block';$('out').scrollIntoView({behavior:'smooth'})};
-$('cp').onclick=()=>{try{navigator.clipboard.writeText($('lk').textContent);$('cp').textContent='✔'}catch(e){}}}
+const b=location.origin+location.pathname,url=b+'?p='+data;$('lk').textContent=url;$('ml').textContent=b+'?mine='+data;$('dz').value=url;$('out').style.display='block';mk();$('out').scrollIntoView({behavior:'smooth'})};
+$('cp').onclick=()=>{try{navigator.clipboard.writeText($('lk').textContent);$('cp').textContent='✔'}catch(e){}};
+const mk=()=>{const u=$('dz').value.trim();if(!u)return;const sh=$('sh').value,a=$('c1').value,b=$('c2').value;let cv,ok;
+for(let t=0;t<8;t++){cv=shapeQR(u,sh,a,b);ok=checkQR(cv,u);if(ok!==false)break}
+if(ok===false&&sh!=='square'){cv=shapeQR(u,'square',a,b);ok=checkQR(cv,u);$('st').textContent=D.fb}else $('st').textContent=ok===null?'':ok?D.ok:D.bad;
+$('qi').src=cv.toDataURL('image/png')};$('mk').onclick=mk}
+function inShape(s,fx,fy){const dx=fx-.5,dy=fy-.5;
+if(s==='heart'){const x=dx*2.6,y=1.3-fy*2.4;return Math.pow(x*x+y*y-1,3)-x*x*y*y*y<=0}
+if(s==='circle')return dx*dx+dy*dy<=.23;
+if(s==='star'){const a=Math.atan2(dx,-dy),c=Math.PI*2/5,k=(((a%c)+c)%c)/c,R=.49,r=.2;return Math.hypot(dx,dy)<=R-(R-r)*(1-Math.abs(2*k-1))}
+return true}
+function shapeQR(url,shape,c1,c2){const q=qrcode(0,'H');q.addData(url);q.make();const n=q.getModuleCount(),W=900,cv=document.createElement('canvas');cv.width=cv.height=W;const x=cv.getContext('2d');
+x.fillStyle='#fff';x.fillRect(0,0,W,W);const g=x.createLinearGradient(0,0,W,W);g.addColorStop(0,c1);g.addColorStop(1,c2);x.fillStyle=g;
+const tot=n+4;let best={s:1,cy:.5};
+if(shape!=='square'){best=null;for(let s=.9;s>=.3&&!best;s-=.01)for(let cy=.3;cy<=.62&&!best;cy+=.02){const h=s/2;if([[.5-h,cy-h],[.5+h,cy-h],[.5-h,cy+h],[.5+h,cy+h]].every(p=>inShape(shape,p[0],p[1])))best={s,cy}}if(!best)best={s:.5,cy:.5}}
+const m=best.s*W/tot,ox=(.5-best.s/2)*W,oy=(best.cy-best.s/2)*W;
+if(shape!=='square')for(let i=Math.floor(-ox/m)-1;ox+i*m<W;i++)for(let j=Math.floor(-oy/m)-1;oy+j*m<W;j++){if(i>=0&&i<tot&&j>=0&&j<tot)continue;const px=ox+(i+.5)*m,py=oy+(j+.5)*m;if(px>0&&py>0&&px<W&&py<W&&inShape(shape,px/W,py/W)&&Math.random()<.5)x.fillRect(ox+i*m,oy+j*m,m+.5,m+.5)}
+for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))x.fillRect(ox+(c+2)*m,oy+(r+2)*m,m+.5,m+.5);return cv}
+function checkQR(cv,u){try{if(typeof jsQR!=='function')return null;const d=cv.getContext('2d').getImageData(0,0,cv.width,cv.height),r=jsQR(d.data,d.width,d.height);return !!(r&&r.data===u)}catch(e){return null}}
 function heart(url){const q=qrcode(0,'H');q.addData(url);q.make();const n=q.getModuleCount(),W=640,m=2,cs=W/(n+2*m),cv=document.createElement('canvas');cv.width=cv.height=W;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,W);x.fillStyle='#d62855';
 for(let r=0;r<n;r++)for(let c=0;c<n;c++){if(!q.isDark(r,c))continue;const f=(r<8&&c<8)||(r<8&&c>=n-8)||(r>=n-8&&c<8),a=(c+.5)/n*3-1.5,b=1.3-(r+.5)/n*2.4;if(Math.pow(a*a+b*b-1,3)-a*a*b*b*b<=0||f)x.fillRect((c+m)*cs,(r+m)*cs,cs+.6,cs+.6)}return cv.toDataURL('image/png')}
 /* ---------- প্রিয়জনের পেজ ---------- */
@@ -86,34 +116,63 @@ app(`<div id="v"><div class="s on" id="s0"><div class="env"><span>💗</span></d
 <div class="s" id="s1"><div class="t">${T.lk}</div><div class="dots" id="dt"><i></i><i></i><i></i><i></i></div><div id="er" style="min-height:1.4em;font-size:.9rem"></div><div class="kp" id="kp"></div></div>
 <div class="s" id="s2"><div class="lt" id="lt"></div><button id="nx" style="display:none">${T.nt}</button></div>
 <div class="s" id="s3"><div class="t">${T.q}</div><div class="ans"><button id="yes">${T.y}</button><button id="rdy">${T.r}</button><button class="g" id="no">${T.n}</button></div><div id="dl"></div><div id="bb"></div></div>
-<div class="s" id="s4"><div style="font-size:5rem">💞</div><div class="t">${T.th}, ${esc(info.name)}!</div><div>${T.t2}</div></div>
-<div class="s" id="s5"><div style="font-size:4rem">😢</div><div class="t" style="font-size:1.1rem">${T.dn}</div></div></div>`);
-const go=i=>{document.querySelectorAll('.s').forEach(e=>e.classList.remove('on'));$('s'+i).classList.add('on')};let ent='',busy=false,code='',mus=null;
+<div class="s" id="s4"><div style="font-size:5rem">💞</div><div class="t">${T.th}, ${esc(info.name)}!</div><div>${T.t2}</div><textarea id="rp4" maxlength="200" placeholder="${T.rp}" style="max-width:300px;min-height:70px"></textarea><button id="rb4">${T.sd2}</button></div>
+<div class="s" id="s5"><div style="font-size:4rem">😢</div><div class="t" style="font-size:1.1rem">${T.dn}</div><textarea id="rp5" maxlength="200" placeholder="${T.rp}" style="max-width:300px;min-height:70px"></textarea><button id="rb5">${T.sd2}</button></div></div>`);
+const go=i=>{document.querySelectorAll('.s').forEach(e=>e.classList.remove('on'));$('s'+i).classList.add('on')};let ent='',busy=false,code='',mus=null,lastA='no',tt;
 setInterval(()=>fx('hh','💗🤍'),1600);$('s0').onclick=()=>{beep(660);go(1)};
 const dots=()=>[...$('dt').children].forEach((e,i)=>e.className=i<ent.length?'f':'');
 '123456789'.split('').concat(['⌫','0','']).forEach(k=>{const b=document.createElement('button');b.textContent=k;if(!k)b.style.visibility='hidden';
 b.onclick=async()=>{if(busy)return;if(k==='⌫')ent=ent.slice(0,-1);else if(ent.length<4)ent+=k;dots();if(ent.length<4)return;busy=true;
 const{data}=await sb.rpc('open_proposal',{pid:id,p_code:ent});
 if(data&&data.ok){code=ent;if(data.font){fontLoad(data.font);document.body.style.setProperty('--f',"'"+data.font+"'")}
-if(data.music){try{mus=new Audio(data.music);mus.loop=true;mus.volume=.5;mus.play()}catch(e){}}
+if(data.music){try{mus=new Audio(data.music);mus.loop=true;mus.volume=.22;mus.play()}catch(e){}}
 roses();setTimeout(()=>{go(2);typeText(data.message)},1800)}
 else{$('er').textContent=T.wr;$('s1').classList.add('sh');setTimeout(()=>{$('s1').classList.remove('sh');ent='';dots();busy=false},450)}};$('kp').appendChild(b)});
 function typeText(t){let i=0;const iv=setInterval(()=>{$('lt').textContent=t.slice(0,++i);if(i>=t.length){clearInterval(iv);$('nx').style.display='inline-block'}},55)}
-$('nx').onclick=()=>go(3);
-const ans=a=>sb.rpc('answer_proposal',{pid:id,p_code:code,p_ans:a});
-const win=a=>{ans(a);go(4);beep(880,.2);setTimeout(()=>beep(1175,.3),200);for(let i=0;i<40;i++)setTimeout(()=>fx('hh','💖💗💕🌹'),i*90)};
-$('yes').onclick=()=>win('yes');$('rdy').onclick=()=>win('ready');
+$('nx').onclick=()=>{go(3);$('dl').innerHTML=doll('hi');$('dl').classList.add('in')};
+const ans=async(a,r)=>{try{await sb.rpc('send_answer',{pid:id,p_code:code,p_ans:a,p_reply:r||null})}catch(e){}};
+const win=a=>{lastA=a;ans(a);go(4);beep(880,.2);setTimeout(()=>beep(1175,.3),200);for(let i=0;i<40;i++)setTimeout(()=>fx('hh','💖💗💕🌹'),i*90)};
+$('yes').onclick=()=>win('yes');$('rdy').onclick=()=>win('ready');['4','5'].forEach(i=>$('rb'+i).onclick=()=>{ans(lastA,$('rp'+i).value.trim());$('rb'+i).textContent=T.sent});
 const no=$('no'),dl=$('dl'),bb=$('bb');let fl=0,need=4,tries=0,ri=0;
-const say=(t,e)=>{dl.textContent=e;bb.style.visibility='visible';bb.textContent=t;speak(t,()=>dl.classList.add('tk'),()=>dl.classList.remove('tk'))};
+const say=(t,m)=>{dl.classList.remove('in');dl.innerHTML=doll(m);bb.style.visibility='visible';bb.textContent=t;dl.classList.add('tk');clearTimeout(tt);tt=setTimeout(()=>dl.classList.remove('tk'),Math.max(1500,t.length*65));speak(t)};
 const dodge=e=>{if(fl>=need)return;e.preventDefault();fl++;beep(900+Math.random()*400,.08);no.textContent=T.run[++ri%T.run.length];no.style.position='fixed';no.style.left=Math.random()*(innerWidth-120)+'px';no.style.top=Math.random()*(innerHeight-60)+'px'};
 no.onpointerenter=dodge;no.ontouchstart=dodge;
 no.onclick=()=>{if(fl<need)return;tries++;fl=0;need=3+Math.floor(Math.random()*3);
-if(tries<=3)say(T.pl[tries-1],'🥺');else{say(T.sd,'😤');beep(220,.4);ans('no');setTimeout(()=>{if(mus)mus.pause();go(5)},9000)}}}
-function fx(cl,set){const e=document.createElement('div'),a=[...set];e.className=cl==='hh'?'hh':'rose';e.textContent=a[Math.floor(Math.random()*a.length)];e.style.left=Math.random()*95+'%';e.style.fontSize=(28+Math.random()*40)+'px';e.style.animationDuration=(1.6+Math.random()*1.6)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),3500)}
-function roses(){for(let i=0;i<80;i++)setTimeout(()=>fx('rose','🌹🌸🌷🤍'),i*22)}
+if(tries<=3)say(T.pl[tries-1],'beg'+tries);else{say(T.sd,'sulk');beep(220,.4);ans('no');setTimeout(()=>{dl.classList.remove('tk');dl.innerHTML=cloud()+doll('cry');dl.classList.add('corner');$('v').style.background='radial-gradient(circle at 15% 90%,#3a3340,#1b1620 70%)';document.querySelector('#s3 .ans').style.opacity='.25'},6500);setTimeout(()=>{if(mus)mus.pause();go(5)},13500)}}}
+let ROSES=[];
+function mkRose(c1,c2,c3){const cv=document.createElement('canvas');cv.width=cv.height=200;const x=cv.getContext('2d');x.translate(100,100);
+x.shadowColor='#0005';x.shadowBlur=9;x.shadowOffsetY=4;let g=x.createRadialGradient(0,0,8,0,0,94);g.addColorStop(0,c2);g.addColorStop(1,c3);x.fillStyle=g;x.beginPath();x.arc(0,0,74,0,7);x.fill();x.shadowColor='transparent';
+for(let i=0;i<5;i++){const r=95-i*16,n=i>3?4:5;for(let k=0;k<n;k++){x.save();x.rotate(k*2*Math.PI/n+i*.9);const pg=x.createRadialGradient(0,-r*.55,2,0,-r*.5,r*.8);pg.addColorStop(0,c2);pg.addColorStop(.65,c1);pg.addColorStop(1,c3);x.fillStyle=pg;x.beginPath();x.moveTo(0,0);x.bezierCurveTo(-r*.98,-r*.2,-r*.8,-r*1.06,0,-r);x.bezierCurveTo(r*.8,-r*1.06,r*.98,-r*.2,0,0);x.fill();x.strokeStyle='#0003';x.lineWidth=1.3;x.stroke();x.strokeStyle='#fff6';x.lineWidth=2;x.beginPath();x.arc(0,-r*.12,r*.86,-2.2,-.95);x.stroke();x.restore()}}
+for(let t=0;t<14;t++){x.strokeStyle='#0004';x.lineWidth=1.4;x.beginPath();x.arc(0,0,3+t*.95,t*1.3,t*1.3+2.5);x.stroke()}return cv.toDataURL()}
+function fx(cl,set){const e=document.createElement(cl==='rose'?'img':'div');
+if(cl==='rose'){if(!ROSES.length)ROSES=[['#f08ab0','#ffc9dc','#b8315f'],['#d6264f','#f2607f','#7d0f2c'],['#f4a98a','#ffd9c4','#b45f3f'],['#f7f0e6','#ffffff','#bfae98'],['#ee9bb5','#ffd6e2','#a8335a']].map(c=>mkRose(...c));e.src=ROSES[Math.floor(Math.random()*ROSES.length)];e.style.width=(46+Math.random()*64)+'px'}
+else{const a=[...set];e.textContent=a[Math.floor(Math.random()*a.length)];e.style.fontSize=(28+Math.random()*40)+'px'}
+e.className=cl==='hh'?'hh':'rose';e.style.left=Math.random()*92+'%';e.style.animationDuration=(2+Math.random()*2)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),4600)}
+function roses(){for(let i=0;i<70;i++)setTimeout(()=>fx('rose',''),i*28)}
 /* ---------- আমার প্রপোজাল ---------- */
 function mine(id){T=TT.bn;app(`<div class="w"><h1>${T.ow}</h1><div class="c"><label>${T.oc}</label><input id="mc" inputmode="numeric" maxlength="4"><div class="r"><button id="mk">${T.ok}</button></div><div id="mr" style="margin-top:12px;font-size:1.1rem"></div></div></div>`);
-$('mk').onclick=async()=>{const{data}=await sb.rpc('owner_status',{pid:id,p_code:$('mc').value.trim()});$('mr').innerHTML=!data||!data.ok?'❌':`👀 ${data.opens} ${T.op}<br>${T.as[data.answer||'none']}`}}
+$('mk').onclick=async()=>{const{data}=await sb.rpc('owner_status',{pid:id,p_code:$('mc').value.trim()});$('mr').innerHTML=!data||!data.ok?'❌':`👀 ${data.opens} ${T.op}<br>${T.as[data.answer||'none']}${data.reply?'<br>💬 '+esc(data.reply):''}`}}
+/* ---------- পুতুল ---------- */
+function doll(m){const K='#4a2c2a',st=`stroke="${K}" stroke-width="4" fill="none" stroke-linecap="round"`;
+const brB=`<path ${st} d="M54 84 L84 76"/><path ${st} d="M146 84 L116 76"/>`,brA=`<path ${st} d="M54 76 L84 88"/><path ${st} d="M146 76 L116 88"/>`;
+const sh=r=>`<circle cx="72" cy="102" r="${r}" fill="${K}"/><circle cx="128" cy="102" r="${r}" fill="${K}"/><circle cx="${72+r/3}" cy="${102-r/3}" r="${r/3}" fill="#fff"/><circle cx="${128+r/3}" cy="${102-r/3}" r="${r/3}" fill="#fff"/>`;
+const tear=`<path d="M64 118 q-6 14 0 22 q6-8 0-22Z" fill="#9fd8ff"/><path d="M136 118 q-6 14 0 22 q6-8 0-22Z" fill="#9fd8ff"/>`;
+const arc=`<path ${st} d="M60 106 Q72 92 84 106"/><path ${st} d="M116 106 Q128 92 140 106"/>`;
+const flow=`<path d="M64 110 q-5 24 0 36" stroke="#9fd8ff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M136 110 q-5 24 0 36" stroke="#9fd8ff" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+const E={hi:`<circle cx="72" cy="102" r="6" fill="${K}"/><circle cx="128" cy="102" r="6" fill="${K}"/>`,beg1:sh(11)+brB,beg2:sh(13)+brB,beg3:sh(14)+brB+tear,sulk:`<path ${st} d="M58 94 L84 104 L60 112"/><path ${st} d="M142 94 L116 104 L140 112"/>`+brA,cry:arc+flow}[m]||'';
+const M={hi:'M86 120 Q100 134 114 120',beg1:'M88 128 Q94 120 100 128 Q106 136 112 128',beg2:'M88 128 Q94 120 100 128 Q106 136 112 128',beg3:'M86 132 Q93 122 100 132 Q107 142 114 132',sulk:'M91 130 Q100 123 109 130',cry:'M88 134 Q100 118 112 134'}[m]||'M86 120 Q100 134 114 120';
+const pf=m==='sulk'?22:14,beg=m.startsWith('beg');
+return`<svg viewBox="0 0 200 215" overflow="visible"><ellipse cx="74" cy="198" rx="20" ry="11" fill="#fff" stroke="${K}" stroke-width="4"/><ellipse cx="126" cy="198" rx="20" ry="11" fill="#fff" stroke="${K}" stroke-width="4"/><ellipse cx="100" cy="172" rx="38" ry="32" fill="#fff" stroke="${K}" stroke-width="4"/><ellipse cx="100" cy="106" rx="${m==='sulk'?78:72}" ry="64" fill="#fff" stroke="${K}" stroke-width="4"/><path d="M100 46 C90 28 70 38 100 62 C130 38 110 28 100 46Z" transform="translate(0,-8)" fill="#ff7aa5" stroke="#d6446f" stroke-width="3"/><circle cx="48" cy="120" r="${pf}" fill="#ffb3c1" opacity=".85"/><circle cx="152" cy="120" r="${pf}" fill="#ffb3c1" opacity=".85"/>${E}<g class="mo"><path ${st} d="${M}"/></g>${beg?`<circle cx="90" cy="156" r="10" fill="#fff" stroke="${K}" stroke-width="4"/><circle cx="110" cy="156" r="10" fill="#fff" stroke="${K}" stroke-width="4"/>`:`<circle cx="62" cy="162" r="10" fill="#fff" stroke="${K}" stroke-width="4"/><circle cx="138" cy="162" r="10" fill="#fff" stroke="${K}" stroke-width="4"/>`}</svg>`}
+function cloud(){return'<svg class="cl" viewBox="0 0 150 60" overflow="visible"><g fill="#6b6475"><ellipse cx="45" cy="38" rx="38" ry="20"/><ellipse cx="85" cy="28" rx="36" ry="24"/><ellipse cx="115" cy="40" rx="30" ry="17"/></g><g stroke="#9fb8d8" stroke-width="3" stroke-linecap="round"><path class="dr" d="M55 60v8"/><path class="dr" style="animation-delay:.3s" d="M85 58v8"/><path class="dr" style="animation-delay:.6s" d="M112 60v8"/></g></svg>'}
+/* ---------- অ্যাকাউন্ট ও তালিকা ---------- */
+async function account(){const D=DZ[L],{data:{session}}=await sb.auth.getSession();
+if(!session){app(`<div class="w"><h1>${D.ac}</h1><div class="c"><label>Email</label><input id="em" type="email"><label>${D.pw}</label><input id="pw" type="password"><div class="r"><button id="li">${D.li}</button><button class="g" id="su">${D.su}</button></div><div class="r"><button class="g" id="bk">←</button></div></div></div>`);
+$('bk').onclick=maker;$('li').onclick=async()=>{const{error}=await sb.auth.signInWithPassword({email:$('em').value.trim(),password:$('pw').value});error?alert(error.message):account()};
+$('su').onclick=async()=>{const{data,error}=await sb.auth.signUp({email:$('em').value.trim(),password:$('pw').value});if(error){alert(error.message);return}alert(data.session?D.okS:D.cf);account()};return}
+const{data:rows}=await sb.from('proposals').select('id,name,opens,answer,reply,created_at').eq('owner',session.user.id).order('created_at',{ascending:false}),R=rows||[],AS=TT[L].as;
+app(`<div class="w"><h1>${D.ac}</h1><div class="c"><b>${D.lst}: ${R.length}</b>${R.map(r=>`<div style="border-top:1px solid #e0457b30;padding:8px 0"><b>${esc(r.name)}</b> · 👀 ${r.opens}<br>${AS[r.answer||'none']}${r.reply?'<br>💬 '+esc(r.reply):''}<br><button class="g" data-l="${r.id}" style="padding:4px 12px;margin-top:4px">${D.cl}</button></div>`).join('')}</div><div class="r"><button id="bk">←</button><button class="g" id="lo">${D.lo}</button></div></div>`);
+$('bk').onclick=maker;$('lo').onclick=async()=>{await sb.auth.signOut();maker()};
+document.querySelector('.w').onclick=e=>{const l=e.target.dataset.l;if(l){try{navigator.clipboard.writeText(location.origin+location.pathname+'?p='+l);e.target.textContent='✔'}catch(x){}}}}
 /* ---------- অ্যাডমিন ---------- */
 async function admin(){const{data:{session}}=await sb.auth.getSession();if(!session){
 app(`<div class="w"><h1>🔐 Admin</h1><div class="c"><label>Email</label><input id="em"><label>Password</label><input id="pw" type="password"><div class="r"><button id="li">Login</button></div></div></div>`);
